@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пользователи и их посты</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="loader" id="usersLoader">
+        <div class="loader-spinner"></div>
+    </div>
+    
+    <h1>Информация о пользователях</h1>
+    <div class="container">
+        <div class="users-table">
+            <table id="usersTable">
+                <thead>
+                    <tr>
+                        <th data-column="id">
+                            <div class="sort-header">
+                                ID
+                                <div class="sort-arrows">
+                                    <div class="sort-arrow up active" id="asc">↑</div>
+                                    <div class="sort-arrow down" id="desc">↓</div>
+                                </div>
+                            </div>
+                        </th>
+                        <th data-column="lastName">
+                            <div class="sort-header">
+                                Фамилия
+                                <div class="sort-arrows">
+                                    <div class="sort-arrow up" data-direction="asc">↑</div>
+                                    <div class="sort-arrow down" data-direction="desc">↓</div>
+                                </div>
+                            </div>
+                        </th>
+
+                        <th data-column="firstName">
+                            <div class="sort-header">
+                                Имя
+                                <div class="sort-arrows">
+                                    <div class="sort-arrow up" data-direction="asc">↑</div>
+                                    <div class="sort-arrow down" data-direction="desc">↓</div>
+                                </div>
+                            </div>
+                        </th>
+
+                        <th data-column="gender">
+                            <div class="sort-header">
+                                Пол
+                                
+                            </div>
+                            <div class="gender-filter">
+                                <label><input type="checkbox" value="male" checked> М</label>
+                                <label><input type="checkbox" value="female" checked> Ж</label>
+                            </div>
+                        </th>
+
+                        <th data-column="birthDate">
+                            <div class="sort-header">
+                                Дата рождения
+                                <div class="sort-arrows">
+                                    <div class="sort-arrow up" data-direction="asc">↑</div>
+                                    <div class="sort-arrow down" data-direction="desc">↓</div>
+                                </div>
+                            </div>
+                        </th>
+                    
+                        <th data-column="role">
+                            <div class="sort-header">
+                                Роль
+                                <select name="" id="role">
+                                    <option value="all" selected>Все</option>
+                                    <option value="user">user</option>
+                                    <option value="moderator">moderator</option>
+                                    <option value="admin">admin</option>
+                                    
+                                </select>
+                            </div>
+                        </th>
+
+
+                        <th data-column="email">
+                            <div class="sort-header">
+                                Email
+                                <div class="sort-arrows">
+                                    <div class="sort-arrow up" data-direction="asc">↑</div>
+                                    <div class="sort-arrow down" data-direction="desc">↓</div>
+                                </div>
+                            </div>
+                        </th>
+
+                        <th data-column="phone">
+                            <div class="sort-header">
+                                Телефон
+                                <div class="sort-arrows">
+                                    <div class="sort-arrow up" data-direction="asc">↑</div>
+                                    <div class="sort-arrow down" data-direction="desc">↓</div>
+                                </div>
+                            </div>
+                        </th>
+
+                        <th data-column="university">
+                            <div class="sort-header">
+                                Университет
+                                <div class="sort-arrows">
+                                    <div class="sort-arrow up" data-direction="asc">↑</div>
+                                    <div class="sort-arrow down" data-direction="desc">↓</div>
+                                </div>
+                            </div>
+                        </th>
+
+                        <th data-column="photo">
+                            <div class="sort-header">
+                                Фото
+                                
+                            </div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody id="usersTableBody"></tbody>
+            </table>
+
+            <div class="pagination" id="pagination"></div>
+        </div>
+
+        <div class="posts-sidebar posts-sidebar " id="postsSidebar">
+            <button class="close" id="closePostsBtn">×</button>
+            
+            <h3>Посты пользователя</h3>
+            <div class="loader" id="postsLoader">
+                <div class="loader-spinner"></div>
+                <p>Загрузка постов...</p>
+            </div>
+            <div id="postsContainer"></div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
